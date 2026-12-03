@@ -1,3 +1,4 @@
+const PROD_API = "https://verisyntax.onrender.com";
 const DEFAULT_API =
   window.location.protocol === "file:" || window.location.port !== "8000"
     ? "http://127.0.0.1:8000"
