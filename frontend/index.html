@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VeriSyntax — Bi-LSTM & Attention AI Text Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="grid-backdrop" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button id="brandHome" class="brand" type="button">
+        <span class="brand-mark">VS</span>
+        <span>
+          <span class="brand-name">VeriSyntax</span>
+          <span class="brand-sub">IEEE Access 2025 · Bi-LSTM + Attention</span>
+        </span>
+      </button>
+
+      <div class="nav-actions">
+        <button id="navHome" class="nav-pill active" type="button">Overview</button>
+        <button id="navDetector" class="nav-pill" type="button">Detector Lab</button>
+        <div class="api-status" title="FastAPI Backend Status">
+          <span id="apiDot" class="status-dot"></span>
+          <span id="apiLabel">Checking API...</span>
+        </div>
+        <button id="themeBtn" class="theme-btn" type="button" aria-label="Toggle theme">☾</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HOME / SHOWCASE VIEW ==================== -->
+  <section id="homeView" class="page-view active">
+    <main class="container">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-tag">DOI 10.1109/ACCESS.2025.3562750</span>
+            <span>Blake · Miah · Kredens · Shin</span>
+          </div>
+          <h1>Detect synthetic prose with <em>Bi-LSTM</em> &amp; Attention.</h1>
+          <p class="hero-lead">
+            An interactive forensic NLP interface modeled after the 2025 IEEE Access hybrid deep learning architecture—combining local Conv1D n-gram scanning, bidirectional sequence memory, and additive attention weighting.
+          </p>
+          <div class="hero-ctas">
+            <button class="btn-primary" type="button" data-go-detector>
+              <span>Launch AI Detector</span>
+              <span>→</span>
+            </button>
+            <a class="btn-secondary" href="#architectureSection">Explore Architecture</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <strong>3.19M</strong>
+              <span>Trainable parameters</span>
+            </div>
+            <div class="metric-chip">
+              <strong>512 tok</strong>
+              <span>Sequence window</span>
+            </div>
+            <div class="metric-chip">
+              <strong>85–88%</strong>
+              <span>Paper benchmark acc.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="signal-stage">
+          <div class="signal-stage-head">
+            <span>LIVE NEURAL TOPOLOGY · HOVER TO EXCITE WEIGHTS</span>
+            <span>Bi-LSTM + ATTN</span>
+          </div>
+          <canvas id="neuralCanvas"></canvas>
+          <div class="signal-legend">
+            <span class="legend-item"><i class="swatch" style="background:var(--human)"></i>Forward / Conv1D</span>
+            <span class="legend-item"><i class="swatch" style="background:var(--accent)"></i>Attention Focus</span>
+            <span class="legend-item"><i class="swatch" style="background:var(--ai)"></i>Machine Score</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Bento Grid -->
+      <div class="section-head reveal">
+        <div>
+          <div class="section-kicker">Core Capabilities</div>
+          <h2>Built for transparent sequence inspection</h2>
+        </div>
+      </div>
+
+      <div class="bento-grid">
+        <article class="card bento-card span-7 reveal">
+          <div class="card-tag">01 · Interactive Attention Probe</div>
+          <h3>See how attention isolates machine phrasing</h3>
+          <p>Hover or tap any token below to inspect simulated attention salience and syntactic cue weight.</p>
+          <div class="attention-demo">
+            <div id="demoTokenStream" class="token-stream"></div>
+            <div class="attention-readout">
+              <span id="attWord">Token: —</span>
+              <span id="attWeight">Attention Weight: —</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card bento-card span-5 reveal">
+          <div class="card-tag">02 · Lightweight Hybrid Design</div>
+          <h3>Conv1D + Bi-LSTM vs. heavy LLMs</h3>
+          <p>
+            Instead of running multi-billion parameter transformer detectors, the hybrid network extracts local trigram cues via 1D convolutions and captures left-to-right + right-to-left context with a 64-unit Bi-LSTM.
+          </p>
+          <div style="margin-top:16px;">
+            <button class="btn-secondary" type="button" data-go-detector>Test With Your Text →</button>
+          </div>
+        </article>
+
+        <article class="card bento-card span-4 reveal">
+          <div class="card-tag">03 · Vocabulary Telemetry</div>
+          <h3>OOV &lt;unk&gt; Token Tracking</h3>
+          <p>Inspect which words fall inside the 26,126-word academic corpus vocabulary versus unseen out-of-vocabulary tokens before trusting a score.</p>
+        </article>
+
+        <article class="card bento-card span-4 reveal">
+          <div class="card-tag">04 · File &amp; Preset Input</div>
+          <h3>Drag-and-drop &amp; sample passages</h3>
+          <p>Drop `.txt` manuscripts directly into the detector lab or load human vs. AI scholarly presets in a single click.</p>
+        </article>
+
+        <article class="card bento-card span-4 reveal">
+          <div class="card-tag">05 · Paper Alignment Audit</div>
+          <h3>Methodology Verification</h3>
+          <p>Clearly flags where the current Keras weights match Blake et al. (2025) and where POS tagging + masked attention retraining is needed.</p>
+        </article>
+      </div>
+
+      <!-- Interactive Architecture Explorer -->
+      <div id="architectureSection" class="section-head reveal">
+        <div>
+          <div class="section-kicker">Interactive Layer Inspector</div>
+          <h2>Click any stage in the neural pipeline</h2>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <div id="pipelineSteps" class="pipeline-steps"></div>
+        <div class="pipe-detail">
+          <div>
+            <h3 id="pipeTitle" style="margin:0 0 8px;">01 · Input &amp; Tokens</h3>
+            <p id="pipeDesc" style="margin:0;color:var(--ink-soft);font-size:14px;"></p>
+          </div>
+          <pre id="pipeSpec" class="pipe-shape" style="margin:0;white-space:pre-wrap;"></pre>
+        </div>
+      </div>
+
+      <div class="cta-banner reveal">
+        <div>
+          <h2>Ready to analyze a passage?</h2>
+          <p style="margin:0;color:var(--ink-soft);">Enter the Detector Lab to paste text, upload a document, and inspect token-level signals.</p>
+        </div>
+        <button class="btn-primary" type="button" data-go-detector>
+          <span>Open Detector Lab</span>
+          <span>→</span>
+        </button>
+      </div>
+    </main>
+  </section>
+
+  <!-- ==================== DETECTOR WORKSPACE VIEW ==================== -->
+  <section id="detectorView" class="page-view">
+    <main class="container">
+      <div class="workspace-top">
+        <div>
+          <div class="section-kicker">Detector Lab · FastAPI Inference</div>
+          <h1 style="font-family:var(--font-display);font-size:clamp(2.2rem,4vw,3.1rem);font-weight:400;margin:0;">Human or Machine Passage Scan</h1>
+        </div>
+        <button id="backHomeBtn" class="btn-secondary" type="button">← Back to Overview</button>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Column: Input -->
+        <div class="card editor-card" id="editorCard">
+          <div class="scan-beam" aria-hidden="true"></div>
+
+          <div class="preset-bar">
+            <button class="chip-btn" type="button" data-sample="humanPaper">Sample: Human Abstract</button>
+            <button class="chip-btn" type="button" data-sample="aiPaper">Sample: AI Abstract</button>
+            <button class="chip-btn" type="button" data-sample="humanStory">Sample: Casual Prose</button>
+            <label class="chip-btn" style="cursor:pointer;">
+              Upload .txt
+              <input id="fileInput" type="file" accept=".txt,.md,.csv" hidden>
+            </label>
+            <button id="clearBtn" class="chip-btn" type="button">Clear</button>
+          </div>
+
+          <textarea id="inputText" placeholder="Paste at least 30 words of academic or general prose here, or drag & drop a .txt file..."></textarea>
+
+          <div class="progress-track">
+            <div id="readinessFill" class="progress-fill"></div>
+          </div>
+
+          <div class="editor-footer">
+            <div class="live-counts">
+              <span id="wordCounter">0 words</span>
+              <span id="charCounter">0 chars</span>
+              <span id="tokenEstCounter">~0 / 512 tokens</span>
+              <span id="readinessHint" style="color:var(--ink);">Need 30 more words</span>
+            </div>
+            <button id="analyzeBtn" class="btn-primary" type="button">Run Bi-LSTM Scan →</button>
+          </div>
+
+          <div class="scan-stages">
+            <div id="st1" class="stage-pill">1. Tokenize</div>
+            <div id="st2" class="stage-pill">2. Conv1D</div>
+            <div id="st3" class="stage-pill">3. Bi-LSTM</div>
+            <div id="st4" class="stage-pill">4. Attention</div>
+          </div>
+
+          <div id="errorAlert" class="alert-box" style="margin-top:14px;"></div>
+        </div>
+
+        <!-- Right Column: Results -->
+        <div class="result-panel">
+          <div class="card">
+            <div id="resultEmpty">
+              <div class="card-tag">Awaiting Input</div>
+              <h3>No scan executed yet</h3>
+              <p>Paste at least 30 words or pick a sample preset on the left, then click <strong>Run Bi-LSTM Scan</strong> to compute AI probability, OOV telemetry, and token vocabulary coverage.</p>
+            </div>
+
+            <div id="resultContent" style="display:none;">
+              <div class="gauge-wrap">
+                <svg class="gauge-svg" viewBox="0 0 140 140">
+                  <circle class="gauge-bg" cx="70" cy="70" r="58"></circle>
+                  <circle id="gaugeArc" class="gauge-arc" cx="70" cy="70" r="58"></circle>
+                  <text id="gaugePct" class="gauge-text" x="70" y="70" text-anchor="middle" dominant-baseline="central">0%</text>
+                  <text class="gauge-sub" x="70" y="92" text-anchor="middle">AI PROB</text>
+                </svg>
+
+                <div>
+                  <div id="verdictBadge" class="verdict-badge human">Signal</div>
+                  <h2 id="verdictTitle" class="verdict-title">—</h2>
+                  <p id="verdictSub" style="margin:0;color:var(--ink-soft);font-size:14px;"></p>
+                </div>
+              </div>
+
+              <div class="spectrum-bar">
+                <div id="spectrumMarker" class="spectrum-marker"></div>
+              </div>
+              <div class="spectrum-labels">
+                <span>0% Human</span>
+                <span>50% Threshold</span>
+                <span>100% AI</span>
+              </div>
+
+              <div id="reliabilityAlert" class="alert-box" style="margin-top:14px;"></div>
+
+              <div class="telemetry-grid" style="margin-top:16px;">
+                <div class="tele-box"><strong id="statWords">—</strong><span>Words</span></div>
+                <div class="tele-box"><strong id="statTokens">—</strong><span>Sequence Tokens</span></div>
+                <div class="tele-box"><strong id="statOov">—</strong><span>OOV (&lt;unk&gt;) Rate</span></div>
+                <div class="tele-box"><strong id="statSentences">—</strong><span>Sentences</span></div>
+                <div class="tele-box"><strong id="statDiversity">—</strong><span>Lexical Diversity</span></div>
+                <div class="tele-box"><strong id="statConfidence">—</strong><span>Confidence Tier</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-tag">Tokenizer Coverage Preview</div>
+            <p style="font-size:13px;">Green tokens exist in the trained <code>tokenizer.pkl</code> vocabulary; coral tokens map to <code>&lt;unk&gt;</code>.</p>
+            <div id="vocabPills" class="vocab-pills"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-tag">Recent Browser History</div>
+            <div id="historyList" class="history-list"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="./app.js"></script>
+</body>
+</html>
