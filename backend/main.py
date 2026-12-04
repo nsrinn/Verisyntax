@@ -25,7 +25,18 @@ TOKENIZER_PATH = BASE_DIR / "model" / "tokenizer.pkl"
 POS_TOKENIZER_PATH = BASE_DIR / "model" / "pos_tokenizer.pkl"
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
+# --- NLTK data setup: download into the backend folder at startup ---
+NLTK_DIR = BASE_DIR / "nltk_data"
+if nltk is not None:
+    NLTK_DIR.mkdir(exist_ok=True)
+    nltk.data.path.insert(0, str(NLTK_DIR))
+    for pkg in ["punkt_tab", "averaged_perceptron_tagger_eng"]:
+        nltk.download(pkg, download_dir=str(NLTK_DIR), quiet=True)
+# --------------------------------------------------------------------
+
 app = FastAPI(title="VeriSyntax — AI Text Detector API", version="1.2.0")
+
+
 
 # Allow standalone frontend (file:// or separate dev port) to call this API
 app.add_middleware(
